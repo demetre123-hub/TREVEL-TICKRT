@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TREVEL TICKET</title>
+
+  <!-- CSS კოდი აქ იწყება -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #102b50;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 32px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      background: #1d4ed8;
+      padding: 14px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 45px 15px;
+      background: #dbeafe;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .search {
+      margin: 25px auto;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input, button {
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    input {
+      border: 1px solid #94a3b8;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e40af;
+    }
+
+    .tickets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+      padding: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .ticket {
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px #0002;
+    }
+
+    .ticket img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .ticket-info {
+      padding: 18px;
+    }
+
+    .ticket-info h3 {
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #2563eb;
+      font-size: 22px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .cart {
+      background: white;
+      margin: 25px auto;
+      padding: 25px;
+      max-width: 1100px;
+      border-radius: 12px;
+    }
+
+    footer {
+      background: #102b50;
+      color: white;
+      text-align: center;
+      padding: 22px;
+      margin-top: 30px;
+    }
+  </style>
+  <!-- CSS კოდი დასრულდა -->
+</head>
+
+<body>
+
+  <header>
+    <h1>✈ TREVEL TICKET</h1>
+    <p>იმოგზაურე მარტივად და კომფორტულად</p>
+  </header>
+
+  <nav>
+    <a href="#">მთავარი</a>
+    <a href="#tickets">ბილეთები</a>
+    <a href="#cart">ჩემი კალათა</a>
+  </nav>
+
+  <section class="hero">
+    <h2>იპოვე შენი შემდეგი მოგზაურობა!</h2>
+    <p>შეარჩიე მიმართულება და შეიძინე ბილეთი</p>
+
+    <div class="search">
+      <input id="searchInput" placeholder="სად გინდა წასვლა?">
+      <button onclick="searchTickets()">ძებნა</button>
+    </div>
+  </section>
+
+  <h2 style="text-align:center; margin-top:30px;">
+    პოპულარული მიმართულებები
+  </h2>
+
+  <section class="tickets" id="tickets"></section>
+
+  <section class="cart" id="cart">
+    <h2>🛒 ჩემი კალათა</h2>
+    <div id="cartItems">კალათა ცარიელია</div>
+    <h3 id="total">ჯამი: 0 ₾</h3>
+  </section>
+
+  <footer>
+    <p>© 2026 TREVEL TICKET | ყველა უფლება დაცულია</p>
+  </footer>
+
+  <!-- JavaScript კოდი აქ იწყება -->
+  <script>
+    const destinations = [
+      {
+        city: "პარიზი",
+        country: "საფრანგეთი",
+        price: 450,
+        image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=700"
+      },
+      {
+        city: "ლონდონი",
+        country: "ინგლისი",
+        price: 520,
+        image: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=700"
+      },
+      {
+        city: "რომი",
+        country: "იტალია",
+        price: 390,
+        image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=700"
+      },
+      {
+        city: "დუბაი",
+        country: "არაბთა გაერთიანებული საამიროები",
+        price: 600,
+        image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700"
+      },
+      {
+        city: "თბილისი",
+        country: "საქართველო",
+        price: 120,
+        image: "https://images.unsplash.com/photo-1565008576549-57569a49371d?w=700"
+      },
+      {
+        city: "ნიუ-იორკი",
+        country: "აშშ",
+        price: 850,
+        image: "https://images.unsplash.com/photo-149 NYC?w=700"
+      }
+    ];
+
+    let cart = [];
+
+    function showTickets(list) {
+      const area = document.getElementById("tickets");
+      area.innerHTML = "";
+
+      if (list.length === 0) {
+        area.innerHTML = "<p>მიმართულება ვერ მოიძებნა.</p>";
+        return;
+      }
+
+      list.forEach((ticket, index) => {
+        area.innerHTML += `
+          <div class="ticket">
+            <img src="${ticket.image}" alt="${ticket.city}">
+            <div class="ticket-info">
+              <h3>${ticket.city}</h3>
+              <p>${ticket.country}</p>
+              <div class="price">${ticket.price} ₾</div>
+              <button onclick="addToCart(${destinations.indexOf(ticket)})">
+                კალათაში დამატება
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function searchTickets() {
+      const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+      const filtered = destinations.filter(ticket =>
+        ticket.city.toLowerCase().includes(search) ||
+        ticket.country.toLowerCase().includes(search)
+      );
+
+      showTickets(filtered);
+    }
+
+    function addToCart(index) {
+      cart.push(destinations[index]);
+      updateCart();
+    }
+
+    function updateCart() {
+      const area = document.getElementById("cartItems");
+      const total = document.getElementById("total");
+
+      if (cart.length === 0) {
+        area.innerHTML = "კალათა ცარიელია";
+      } else {
+        area.innerHTML = cart.map((item, index) => `
+          <p>
+            ${item.city} — ${item.price} ₾
+            <button onclick="removeFromCart(${index})">წაშლა</button>
+          </p>
+        `).join("");
+      }
+
+      const sum = cart.reduce((total, item) => total + item.price, 0);
+      total.innerText = "ჯამი: " + sum + " ₾";
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    showTickets();
+  </script>
+  <!-- JavaScript კოდი დასრულდა -->
+
+</body>
+</html>
+
+
